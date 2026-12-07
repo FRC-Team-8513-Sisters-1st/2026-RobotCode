@@ -69,7 +69,7 @@ public class Shooter {
         distToHoodEncoderValuesTable.put(1.55, 0.90);
         distToHoodEncoderValuesTable.put(2.06, 0.85);
         distToHoodEncoderValuesTable.put(2.57, 0.79);
-        distToHoodEncoderValuesTable.put(2.90, 0.71);
+        distToHoodEncoderValuesTable.put(2.90, 0.71); // using the 2.9 meter shot for demos
         distToHoodEncoderValuesTable.put(3.48, 0.69);
         distToHoodEncoderValuesTable.put(3.95, 0.60);
         distToHoodEncoderValuesTable.put(4.74, 0.56);
@@ -155,13 +155,16 @@ public class Shooter {
             shooterHoodMotor
                     .set(-hoodAnglePower(manualTuningHoodPosition));
         }
-        goalHoodPosition = getInterpolatedEncoderValueDistanceToHood(distanceBetweenCurrentAndGoalInMeters);
+        // goalHoodPosition = getInterpolatedEncoderValueDistanceToHood(distanceBetweenCurrentAndGoalInMeters);
+        // hard coded hood position for demos
+        goalHoodPosition = 0.71; // taken from the interpolation for 2.9 meters
     }
 
     public double getInterpolatedShooterVelocity() {
         distanceBetweenCurrentAndGoalInMeters = Robot.drivebase
                 .getDistanceBetweenTwoPoses(Robot.drivebase.yagslDrive.getPose(), Robot.drivebase.goalAimPose);
-        goalShooterVelocity = getInterpolatedShooterVelocityFromDistance(distanceBetweenCurrentAndGoalInMeters);
+        // goalShooterVelocity = getInterpolatedShooterVelocityFromDistance(distanceBetweenCurrentAndGoalInMeters);
+        goalShooterVelocity = 41; // hard coded for demos, taken from the interpolation for 2.9 meters
         return goalShooterVelocity;
     }
 
@@ -219,10 +222,8 @@ public class Shooter {
             velocityReady = false;
         }
 
-        if (facingHub(Settings.AutoSettings.Thresholds.drivebaseShootRotationTHold)
-                && hoodPositionReady
-                && velocityReady
-                && timeCheckReadyToShoot()) {
+        if (hoodPositionReady
+                && velocityReady) { // removed the time and facing hub check for demos
             readyToShootInHubCounter++;
         } else {
             readyToShootInHubCounter = 0;

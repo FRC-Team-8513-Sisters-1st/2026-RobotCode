@@ -144,25 +144,25 @@ public class TeleopController {
         if (shootingFacingHub) {
             if (Robot.onRed) {
                 xV = -(xInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity()
-                        * Settings.TeleopSettings.drivingWhileShootingSpeed);
+                        * Settings.TeleopSettings.speedUpButtonSpeed);
                 yV = -(yInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity()
-                        * Settings.TeleopSettings.drivingWhileShootingSpeed);
+                        * Settings.TeleopSettings.speedUpButtonSpeed);
                 rV = rInput * Robot.drivebase.yagslDrive.getMaximumChassisAngularVelocity();
             } else {
                 xV = xInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity()
-                        * Settings.TeleopSettings.drivingWhileShootingSpeed;
+                        * Settings.TeleopSettings.speedUpButtonSpeed;
                 yV = yInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity()
-                        * Settings.TeleopSettings.drivingWhileShootingSpeed;
+                        * Settings.TeleopSettings.speedUpButtonSpeed;
                 rV = rInput * Robot.drivebase.yagslDrive.getMaximumChassisAngularVelocity();
             }
         } else {
             if (Robot.onRed) {
-                xV = -(xInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity() * 0.85);
-                yV = -(yInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity() * 0.85);
+                xV = -(xInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity() * 0.3);
+                yV = -(yInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity() * 0.3);
                 rV = rInput * Robot.drivebase.yagslDrive.getMaximumChassisAngularVelocity();
             } else {
-                xV = xInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity() * 0.85;
-                yV = yInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity() * 0.85;
+                xV = xInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity() * 0.3;
+                yV = yInput * Robot.drivebase.yagslDrive.getMaximumChassisVelocity() * 0.3;
                 rV = rInput * Robot.drivebase.yagslDrive.getMaximumChassisAngularVelocity();
             }
         }
@@ -187,65 +187,13 @@ public class TeleopController {
             //all we do when press shoooting button is shoot. we will have to force shot
             Robot.shooter.shooterState = ShooterStates.shooting;
             // if straighten bump pressed, check rotation and switch to nearest 0 or 180
-        } else if (driverXboxController.getRawButton(Settings.TeleopSettings.ButtonIDs.straightenBump)) {
-            Robot.shooter.shooterState = ShooterStates.stationary;
-            double currentY = Robot.drivebase.yagslDrive.getPose().getY();
-            if (Math.abs(Robot.drivebase.yagslDrive.getOdometryHeading().getDegrees()) <= 90) {
-                // y correction for driving over bump
-                if (currentY >= 4.08) {
-                    Robot.drivebase.yagslDrive.drive(
-                            new Translation2d(xV, bumpPidController.calculate(currentY, 5.555)),
-                            Robot.drivebase.getPowerToReachRotation(new Rotation2d(0)), true,
-                            false);
-                    Robot.drivebase.goalHeading = new Rotation2d();
-
-                } else if (currentY < 4.08) {
-                    Robot.drivebase.yagslDrive.drive(
-                            new Translation2d(xV, bumpPidController.calculate(currentY, 2.476)),
-                            Robot.drivebase.getPowerToReachRotation(new Rotation2d(0)), true,
-                            false);
-                    Robot.drivebase.goalHeading = new Rotation2d();
-
-                }
-                Robot.drivebase.goalHeading = new Rotation2d(0);
-            } else {
-                if (currentY >= 4.08) {
-                    Robot.drivebase.yagslDrive.drive(
-                            new Translation2d(xV, bumpPidController.calculate(currentY, 5.555)),
-                            Robot.drivebase.getPowerToReachRotation(new Rotation2d(Math.PI)), true,
-                            false);
-                    Robot.drivebase.goalHeading = new Rotation2d(Math.PI);
-
-                } else if (currentY < 4.08) {
-                    Robot.drivebase.yagslDrive.drive(
-                            new Translation2d(xV, bumpPidController.calculate(currentY, 2.476)),
-                            Robot.drivebase.getPowerToReachRotation(new Rotation2d(Math.PI)), true,
-                            false);
-                    Robot.drivebase.goalHeading = new Rotation2d(Math.PI);
-                }
-                // otherwise, use the normal drive
-            }
-        } else if (driverXboxController
-                .getRawButton(Settings.TeleopSettings.ButtonIDs.snakeMode)) {
-            if (Math.abs(xSpeedJoystick) < Settings.TeleopSettings.snakeModeJoystickDeadband
-                    && Math.abs(ySpeedJoystick) < Settings.TeleopSettings.snakeModeJoystickDeadband) {
-                Robot.drivebase.driveFacingHeading(new Translation2d(xV, yV), Robot.drivebase.goalHeading, true);
-            } else {
-                Rotation2d snakeModeRotation = new Translation2d(xV, yV).getAngle();
-                Robot.drivebase
-                        .driveFacingHeading(new Translation2d(xV * Settings.TeleopSettings.snakeModeVelocityFactor,
-                                yV * Settings.TeleopSettings.snakeModeVelocityFactor), snakeModeRotation, true);
-                Robot.drivebase.goalHeading = snakeModeRotation;
-            }
-            Robot.shooter.shooterState = ShooterStates.stationary;
-
         } else {
             Robot.shooter.shooterState = ShooterStates.stationary;
-            shootingFacingHub = false;
             Robot.drivebase.driveFacingHeading(new Translation2d(xV, yV),
                     Robot.drivebase.goalHeading, true);
             // Robot.drivebase.yagslDrive.drive(new Translation2d(xV, yV), rV, true, false);
         }
+
 
         if (driverXboxController.getRawButtonPressed(Settings.TeleopSettings.ButtonIDs.resetHeading)) {
             if (Robot.onRed) {
@@ -296,24 +244,22 @@ public class TeleopController {
             }
         } 
 
-        // button when driver hits x face right and B face left
-        if (Robot.teleop.driverXboxController
-                .getRawButton(Settings.TeleopSettings.ButtonIDs.faceRight)) {
-            if (Robot.onRed) {
-                Robot.drivebase.driveFacingHeading(new Translation2d(xV, yV), new Rotation2d(Math.toRadians(90)), true);
-            } else {
-                Robot.drivebase.driveFacingHeading(new Translation2d(xV, yV), new Rotation2d(Math.toRadians(-90)),
-                        true);
-            }
+        boolean speedUpButton = Robot.teleop.driverXboxController
+                .getRawButton(Settings.TeleopSettings.ButtonIDs.speedUp);
+        if (speedUpButton) {
+            shootingFacingHub = true;
+        } else {
+            shootingFacingHub = false;
         }
-        if (Robot.teleop.driverXboxController
-                .getRawButton(Settings.TeleopSettings.ButtonIDs.faceLeft)) {
-            if (Robot.onRed) {
-                Robot.drivebase.driveFacingHeading(new Translation2d(xV, yV), new Rotation2d(Math.toRadians(-90)),
-                        true);
-            } else {
-                Robot.drivebase.driveFacingHeading(new Translation2d(xV, yV), new Rotation2d(Math.toRadians(90)), true);
-            }
+
+        boolean shootButton = Robot.teleop.driverXboxController
+                .getRawButton(Settings.TeleopSettings.ButtonIDs.shoot);
+        boolean shootButtonReleased = Robot.teleop.driverXboxController
+                .getRawButtonReleased(Settings.TeleopSettings.ButtonIDs.shoot);
+        if (shootButton) {
+            Robot.shooter.shooterState = ShooterStates.shooting;
+        } else if (shootButtonReleased) {
+            Robot.shooter.shooterState = ShooterStates.stationary;
         }
 
         // COPILOT CONTROLS

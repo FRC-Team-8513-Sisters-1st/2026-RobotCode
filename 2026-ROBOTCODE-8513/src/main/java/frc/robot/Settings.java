@@ -21,7 +21,7 @@ public class Settings {
         public static boolean getPIDValuesFromDashboard = false;
 
         public static class RotationPIDConstants {
-            public static final double kP = 0.1;
+            public static final double kP = 0.02;
             public static final double kI = 0.0;
             public static final double kD = 0.0;
         }
@@ -46,7 +46,7 @@ public class Settings {
         public static double joystickDeadband = 0.02;
         public static double snakeModeJoystickDeadband = 0.35;
         public static double specialRotationJoystickDeadband = 0.90;
-        public static double drivingWhileShootingSpeed = 0.3;
+        public static double speedUpButtonSpeed = 0.75;
 
         // joystick axis
         public static int forwardBackwardsAxis = 1;
@@ -65,11 +65,9 @@ public class Settings {
             public static int deployIntake = 6;
             public static int faceGoal = 7;
             public static int stowIntake = 5;
-            public static int straightenBump = 8;
-            public static int snakeMode = 1;
             public static int resetHeading = 10;
-            public static int faceRight = 2; 
-            public static int faceLeft = 3; 
+            public static int shoot = 1; // A button
+            public static int speedUp = 8; // Y button
 
             // copilot controller 1
             public static int increaseShotDistance = 4;
@@ -116,8 +114,8 @@ public class Settings {
     }
 
     public class IntakeSettings {
-        public static double stowPosition = 0.58;
-        public static double deployPosition = 0;
+        public static double stowPosition = 0.37; // 0.58
+        public static double deployPosition = -0.21; // 0
         public static double intakeFudgeFactor = 0.02;
         public static double shootingPosition = 0.35;
         public static double maxIntakePositionToNotHitHood = 0.36;

@@ -27,7 +27,7 @@ public class Intake {
     public PIDController intakeMotorController = new PIDController(0.1, 0, 0);
     public ProfiledPIDController intakeDeployController = new ProfiledPIDController(0.1, 0, 0,
             Settings.IntakeSettings.deployConstraints);
-    public ProfiledPIDController beeftakeDeployController = new ProfiledPIDController(4.5, 0, 0,
+    public ProfiledPIDController beeftakeDeployController = new ProfiledPIDController(1, 0, 0,
             Settings.IntakeSettings.deployConstraints);
 
     public boolean useManualIntakeControl = false;
@@ -186,16 +186,14 @@ public class Intake {
     public double adjustedEncoderPosition() {
         //this needs to get tuned for new intake positions
         double currentPosition = intakeAbosoluteEncoder.get();
-        double adjustedPosition = currentPosition;
-        return adjustedPosition - 0.12;
-        // 0.1054
+        double adjustedPosition;
 
-        // if (currentPosition  > 0.2) {
-        //     adjustedPosition = currentPosition - 0.35;
-        // } else {
-        //     adjustedPosition = currentPosition + 1 - 0.35;
-        // }
-        // return adjustedPosition - .07;
+        if (currentPosition  > 0.5) {
+            adjustedPosition = currentPosition - 0.78;
+        } else {
+            adjustedPosition = currentPosition + 1 - 0.78;
+        }
+        return adjustedPosition;
     }
 
     public boolean intakeIsStowed() {
