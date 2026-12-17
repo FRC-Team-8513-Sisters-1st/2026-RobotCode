@@ -187,11 +187,11 @@ public class Intake {
         //this needs to get tuned for new intake positions
         double currentPosition = intakeAbosoluteEncoder.get();
         double adjustedPosition = currentPosition;
-        
-        if (currentPosition  > 0.5) {
-            adjustedPosition = currentPosition - 0.78;
+
+        if (currentPosition  > 0.2) {
+            adjustedPosition = currentPosition - 0.58;
         } else {
-            adjustedPosition = currentPosition + 1 - 0.78;
+            adjustedPosition = currentPosition + 1 - 0.58;
         }
         
         return adjustedPosition;

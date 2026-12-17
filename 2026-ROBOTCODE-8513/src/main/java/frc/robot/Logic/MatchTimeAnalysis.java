@@ -26,13 +26,13 @@ public class MatchTimeAnalysis {
         }
 
         // We're teleop enabled, compute.
-        double matchTime = DriverStation.getMatchTime();
         String gameData = DriverStation.getGameSpecificMessage();
         // If we have no game data, we cannot compute, assume hub is active, as its
         // likely early in teleop.
         if (gameData.isEmpty()) {
             return true;
         }
+
         boolean redInactiveFirst = false;
         switch (gameData.charAt(0)) {
             case 'R' -> redInactiveFirst = true;
@@ -55,7 +55,7 @@ public class MatchTimeAnalysis {
             case Red -> !redInactiveFirst;
             case Blue -> redInactiveFirst;
         };
-
+        double matchTime = 140 - (Timer.getFPGATimestamp() - Robot.teleop.teleStartTime);
         if (matchTime > 130) {
             // Transition shift, hub is active.
             return true;
@@ -94,8 +94,8 @@ public class MatchTimeAnalysis {
         } else if (elapsedMatchTime >= 85 && elapsedMatchTime < 110) {
             double timeLeftInPeriod = 110 - elapsedMatchTime;
             return timeLeftInPeriod;
-        } else if (elapsedMatchTime >= 110 && elapsedMatchTime < 135) {
-            double timeLeftInPeriod = 130 - elapsedMatchTime;
+        } else if (elapsedMatchTime >= 110 && elapsedMatchTime < 140) {
+            double timeLeftInPeriod = 140 - elapsedMatchTime;
             return timeLeftInPeriod;
         } else {
             return 0;

@@ -236,9 +236,9 @@ public class Dashboard {
         public void activeOrInactiveColor() {
                 Color red = new Color(255, 0, 0);
                 Color green = new Color(0, 255, 0);
-                if (Robot.matchTimeAnalysis.activeOrInactive() == "Active") {
+                if (Robot.matchTimeAnalysis.isHubActive()) {
                         SmartDashboard.putString("Color", green.toHexString());
-                } else if (Robot.matchTimeAnalysis.activeOrInactive() == "Inactive") {
+                } else  {
                         SmartDashboard.putString("Color", red.toHexString());
                 }
         }

@@ -21,12 +21,13 @@ public class Settings {
         public static boolean getPIDValuesFromDashboard = false;
 
         public static class RotationPIDConstants {
-            public static final double kP = 0.1;
+            public static final double kP = 0.08;
             public static final double kI = 0.0;
             public static final double kD = 0.0;
         }
         public static class FaceGoalPIDConstants {
-            public static final double kP = 0.175;
+            public static final double kP = 0.15
+            ;
             public static final double kI = 0.0125;
             public static final double kD = 0.0;
         }
